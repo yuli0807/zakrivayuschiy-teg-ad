@@ -1,1 +1,1 @@
-В этой папке будут храниться все необходимые SVG-файлы для сайта.
+https://yuli0807.github.io/zakrivayuschiy-teg-ad/
