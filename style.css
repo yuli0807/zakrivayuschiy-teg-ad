@@ -1,0 +1,265 @@
+.page {
+  color: var(--ink);
+  font-family: var(--main-font);
+  font-size: 18px;
+  font-variation-settings: 'wght' var(--text-weight);
+  background-color: #e7e7e7;
+  background-image: var(--page-pattern);
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.content-width {
+  inline-size: min(100%, var(--content-width));
+  margin-inline: auto;
+}
+
+.header {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  margin-block: 100px;
+  border: 2px solid;
+  padding: clamp(120px, 8.67vw, 128px) 12px;
+  font-family: var(--accent-font);
+  text-align: center;
+  text-transform: uppercase;
+  background-color: var(--surface);
+}
+
+.header__logo {
+  font-size: clamp(49px, 43.37px + 1.502vw, 65px);
+}
+
+.header__title {
+  font-weight: normal;
+  font-size: clamp(14px, 10.83px + 0.845vw, 23px);
+  line-height: 1.25;
+}
+
+.content {
+  display: grid;
+  justify-items: center;
+  gap: 50px;
+  padding-block-end: 100px;
+}
+
+.card-list {
+  display: grid;
+  gap: 50px;
+}
+
+.card {
+  min-inline-size: 0;
+  border: 2px solid;
+  background-color: var(--surface);
+}
+
+.card__title {
+  padding: 5px 10px;
+  font-size: 18px;
+  font-variation-settings: 'wght' var(--heading-weight);
+}
+
+.card__media {
+  position: relative;
+  isolation: isolate;
+  border-block: 2px solid;
+}
+
+.card__image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.card__image_start { filter: brightness(0.9); }
+.card__image_markup { filter: grayscale(0.7); }
+.card__image_debug { filter: saturate(1.7); }
+.card__image_precision { filter: contrast(1.25); }
+.card__image_support { filter: hue-rotate(35deg); }
+.card__image_layout { filter: sepia(0.55); }
+.card__image_pause { filter: blur(1px); }
+.card__image_finish { filter: hue-rotate(-18deg) saturate(1.5); }
+
+.card__label {
+  position: absolute;
+  inset-block-start: 25px;
+  inset-inline-end: 25px;
+  opacity: 0.5;
+  font-family: var(--accent-font);
+  font-size: 14px;
+  text-shadow: -1px 0 var(--label-outline), 1px 0 var(--label-outline),
+    0 -1px var(--label-outline), 0 1px var(--label-outline);
+  mix-blend-mode: hard-light;
+}
+
+@supports ((text-stroke: 1px #fff) or (-webkit-text-stroke: 1px #fff)) {
+  .card__label {
+    -webkit-text-stroke: 1px var(--label-outline);
+    text-stroke: 1px var(--label-outline);
+    text-shadow: none;
+  }
+}
+
+.card__description {
+  display: grid;
+  gap: 25px;
+  padding: 25px;
+  line-height: 1.17;
+}
+
+.card__actions {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  gap: 4px;
+}
+
+.button {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 38px;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  padding: 0 16px;
+  color: var(--button-text-color);
+  font-family: var(--accent-font);
+  font-size: 14px;
+  line-height: 1.2;
+  background-color: var(--surface);
+  cursor: pointer;
+  transition: box-shadow 0.3s ease;
+}
+
+.button::before {
+  position: absolute;
+  inset: 0;
+  background-color: var(--ink);
+  content: '';
+  transform: translateX(-101%);
+  transition: transform 0.5s ease-in-out;
+}
+
+.button:hover::before {
+  transform: translateX(0);
+}
+
+.button:focus-visible {
+  outline: none;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.button__text,
+.button__icon {
+  position: relative;
+  mix-blend-mode: difference;
+}
+
+.card__like-button {
+  min-inline-size: 130px;
+}
+
+.card__icon-button {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  border: 2px solid transparent;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.card__icon-button:focus-visible {
+  border-color: var(--ink);
+  outline: none;
+}
+
+.save-button {
+  max-inline-size: 100%;
+  padding: 15px 19px;
+  text-align: center;
+}
+
+.button__icon {
+  flex: none;
+  inline-size: 21px;
+  block-size: 21px;
+}
+
+.memory-dialog {
+  display: none;
+  grid-template-columns: 39px minmax(0, 1fr);
+  align-items: center;
+  gap: 30px 20px;
+  inline-size: min(353px, calc(100% - 32px));
+  border: 2px solid var(--ink);
+  padding: 30px;
+  color: var(--ink);
+  background-color: var(--surface);
+}
+
+.memory-dialog[open] {
+  display: grid;
+}
+
+.memory-dialog::backdrop {
+  background-color: rgb(0 0 0 / 0.75);
+}
+
+.memory-dialog__icon {
+  inline-size: 39px;
+  block-size: 39px;
+}
+
+.memory-dialog__title {
+  font-family: var(--accent-font);
+  font-weight: normal;
+  font-size: 14px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.memory-dialog__form {
+  grid-column: 1 / -1;
+}
+
+.memory-dialog__button {
+  inline-size: 100%;
+}
+
+@media (width <= 375px) {
+  .card__label {
+    inset-inline-end: 11px;
+  }
+
+  .save-button {
+    flex-direction: column;
+  }
+
+  .button__icon {
+    inline-size: 28px;
+    block-size: 28px;
+  }
+
+  .memory-dialog {
+    padding-inline: 25px;
+  }
+}
+
+@media (width < 340px) {
+  .header__logo {
+    font-size: 14vw;
+  }
+
+  .memory-dialog {
+    padding-inline: 15px;
+  }
+}
